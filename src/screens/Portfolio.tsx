@@ -18,13 +18,13 @@ const PROJECTS: Project[] = [
     name: "MailVet",
     category: "Products",
     description: "An API that identifies disposable email addresses.",
-    href: "https://verify.asyncawake.studio",
+    href: "https://mailvet.asyncawake.studio",
   },
   {
     name: "Surface",
     category: "Open source",
     description:
-      "Attack surface management: discover the subdomains, IPs, open ports and certificates a domain exposes.",
+      "Attack surface management: discover the subdomains, IPs, open ports, servces, certificates, cloud assets and identtity services a domain exposes.",
     href: "https://github.com/asyncawakestudio/surface",
   },
   {
