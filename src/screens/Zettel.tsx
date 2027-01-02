@@ -17,35 +17,37 @@ import React from "react";
 import Markdown from "react-markdown";
 import { useNavigate, useParams } from "react-router";
 import { QRCodeSVG as QR } from "qrcode.react";
+import {
+  compressToEncodedURIComponent,
+  decompressFromEncodedURIComponent,
+} from "lz-string";
 
 import style from "./Zettel.module.css";
-
-function encode(data: string) {
-  return window.btoa(data);
-}
-
-function decode(data: string) {
-  return window.atob(data);
-}
-
-function compress(data: string) {
-  return data;
-}
-
-function decompress(data: string) {
-  return data;
-}
 
 type AppSchema = {
   content: string;
 };
 
-function getContentFromHash(hash: string | undefined): string {
+/* Serialize state to a compressed, URL-safe string; lz-string output needs no base64 step. */
+export function serialize(data: AppSchema): string {
+  return compressToEncodedURIComponent(JSON.stringify(data));
+}
+
+/* Restore content from a URL hash; empty on missing/invalid. */
+export function deserialize(hash: string | undefined): string {
   if (!hash) return "";
-  const decoded = decode(hash);
-  const decompressed = decompress(decoded);
-  const newState: AppSchema = JSON.parse(decompressed);
-  return newState.content;
+  try {
+    const json = decompressFromEncodedURIComponent(hash);
+    if (json) return (JSON.parse(json) as AppSchema).content;
+  } catch {
+    /* Not a compressed hash — fall through to the legacy base64 format. */
+  }
+  try {
+    /* Links created before compression stored raw base64 JSON. */
+    return (JSON.parse(window.atob(hash)) as AppSchema).content;
+  } catch {
+    return "";
+  }
 }
 
 export default function Zettel() {
@@ -53,7 +55,7 @@ export default function Zettel() {
   const navigate = useNavigate();
 
   const [content, setContent] = React.useState<string>(() =>
-    getContentFromHash(hash),
+    deserialize(hash),
   );
   const [isQRVisible, setIsQRVisible] = React.useState<boolean>(false);
   const [mode, setMode] = React.useState<"Edit" | "Preview">("Preview");
@@ -81,10 +83,7 @@ export default function Zettel() {
   };
 
   function save(data: AppSchema): string {
-    const stateString = JSON.stringify(data);
-    const compressed = compress(stateString);
-    const encoded = encode(compressed);
-    return encoded;
+    return serialize(data);
   }
 
   return (
