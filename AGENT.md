@@ -3,6 +3,7 @@
 1. Before you do anything, the docs are the source of truth:
    - `README.md` — what the site is, its routes and top-level pointers.
    - `AGENT.md` — these conventions.
+   - `.claude/skills/` — the assessment workflows we hold the site to (SPARC).
      If anything in your logic differs from these files, stop and ask.
 1. **Stack:** React + TypeScript + Vite, Material UI (MUI), `react-router`
    (hash routing), `vitest` + `jsdom` for tests. Built and deployed to GitHub
