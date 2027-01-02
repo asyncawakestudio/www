@@ -32,6 +32,7 @@ describe("Home", () => {
       "Vulnerability patching and verification",
     );
     expect(services.textContent).toContain("Legacy software migration");
+    expect(services.textContent).toContain("Software maintenance");
   });
 
   it("links to the contact email", () => {

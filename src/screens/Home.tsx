@@ -5,6 +5,7 @@ const SERVICES = [
   "Attack-surface discovery and monitoring",
   "Vulnerability patching and verification",
   "Legacy software migration",
+  "Software maintenance",
 ];
 
 export default function Home() {
