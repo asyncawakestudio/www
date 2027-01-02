@@ -5,6 +5,7 @@ import {
   assemble,
   collectParts,
   deserialize,
+  fitsQr,
   parsePart,
   serialize,
   toShareHashes,
@@ -83,5 +84,10 @@ describe("zk multi-part sharing", () => {
     expect(parsePart("not-a-part")).toBeNull();
     expect(parsePart("m.id.2.5.chunk")).toBeNull(); // index > total
     expect(parsePart("m.id.x.1.chunk")).toBeNull(); // non-numeric total
+  });
+
+  it("flags URLs too long to encode as a QR", () => {
+    expect(fitsQr("https://asyncawake.studio/#/service/zk/abc")).toBe(true);
+    expect(fitsQr("x".repeat(5000))).toBe(false);
   });
 });
