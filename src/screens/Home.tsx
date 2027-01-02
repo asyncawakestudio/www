@@ -2,10 +2,12 @@ import { Box, Link, List, ListItem, ListItemText, Typography } from "@mui/materi
 
 /* The three services are defined once so the list and tests stay in sync. */
 const SERVICES = [
-  "Attack-surface discovery and monitoring",
-  "Vulnerability patching and verification",
-  "Legacy software migration",
-  "Software maintenance",
+  { title: "Build", detail: "new software, production-ready (SPARC) from day one" },
+  { title: "Maintain", detail: "keep existing software secure, updated and healthy" },
+  {
+    title: "Fix",
+    detail: "harden and rescue everything else, AI-generated apps included",
+  },
 ];
 
 export default function Home() {
@@ -17,15 +19,25 @@ export default function Home() {
       </Typography>
 
       <Typography data-testid="home-services-intro" sx={{ mt: 4 }}>
-        We help take AI-generated applications to production:
+        Whatever state your software is in, we help:
       </Typography>
       <List
         data-testid="home-services"
         sx={{ listStyleType: "disc", pl: 4, py: 1 }}
       >
         {SERVICES.map((service) => (
-          <ListItem key={service} disableGutters sx={{ display: "list-item", py: 0.25 }}>
-            <ListItemText primary={service} />
+          <ListItem
+            key={service.title}
+            disableGutters
+            sx={{ display: "list-item", py: 0.25 }}
+          >
+            <ListItemText
+              primary={
+                <span>
+                  <strong>{service.title}</strong> — {service.detail}
+                </span>
+              }
+            />
           </ListItem>
         ))}
       </List>

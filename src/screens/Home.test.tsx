@@ -25,14 +25,9 @@ describe("Home", () => {
 
   it("lists the three services", () => {
     const services = screen.getByTestId("home-services");
-    expect(services.textContent).toContain(
-      "Attack-surface discovery and monitoring",
-    );
-    expect(services.textContent).toContain(
-      "Vulnerability patching and verification",
-    );
-    expect(services.textContent).toContain("Legacy software migration");
-    expect(services.textContent).toContain("Software maintenance");
+    expect(services.textContent).toContain("Build");
+    expect(services.textContent).toContain("Maintain");
+    expect(services.textContent).toContain("Fix");
   });
 
   it("links to the contact email", () => {
