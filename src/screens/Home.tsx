@@ -2,7 +2,7 @@ import { Box, Link, List, ListItem, ListItemText, Typography } from "@mui/materi
 
 /* The three services are defined once so the list and tests stay in sync. */
 const SERVICES = [
-  "Attack surface discovery and monitoring",
+  "Attack-surface discovery and monitoring",
   "Vulnerability patching and verification",
   "Legacy software migration",
 ];
@@ -30,7 +30,7 @@ export default function Home() {
       </List>
 
       <Typography data-testid="home-cta" sx={{ mt: 4 }}>
-        Ready to ship? Reach out at{" "}
+        Get in touch at{" "}
         <Link href="mailto:contact@asyncawake.studio">
           contact@asyncawake.studio
         </Link>
