@@ -34,6 +34,13 @@ const MAX_PART_CHARS = 1800;
 /* Multi-part marker and field separator. lz-string's alphabet (A-Za-z0-9+-$) excludes ".", so it is a safe delimiter. */
 const PART_PREFIX = "m";
 const PART_SEP = ".";
+/* A QR code can't encode beyond its capacity; past this the encoder throws, so show a fallback instead. */
+const QR_MAX_CHARS = 2000;
+
+/* Whether a value is small enough to render as a scannable QR code. */
+export function fitsQr(value: string): boolean {
+  return value.length <= QR_MAX_CHARS;
+}
 
 export type Part = { id: string; total: number; index: number; chunk: string };
 
@@ -302,15 +309,24 @@ export default function Zettel() {
         onClick={handleQRVisibleChange}
       >
         <Box className={style.QRCard}>
-          <QR
-            bgColor="#FFFFFF"
-            fgColor="#111111"
-            marginSize={2}
-            value={window.location.href}
-          />
-          <Typography sx={{ color: "text.secondary" }} variant="body2">
-            Scan now to share!
-          </Typography>
+          {fitsQr(window.location.href) ? (
+            <>
+              <QR
+                bgColor="#FFFFFF"
+                fgColor="#111111"
+                marginSize={2}
+                value={window.location.href}
+              />
+              <Typography sx={{ color: "text.secondary" }} variant="body2">
+                Scan now to share!
+              </Typography>
+            </>
+          ) : (
+            <Typography data-testid="qr-too-long" sx={{ color: "text.secondary" }} variant="body2">
+              This note is too large for a QR code — press Save to get shareable
+              part links instead.
+            </Typography>
+          )}
         </Box>
       </Backdrop>
       <Backdrop
