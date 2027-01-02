@@ -20,7 +20,7 @@ Findings by severity: **Critical 0 · High 0 · Medium 0 · Low 2 · Information
 The site is in good shape. Markdown rendering — the only untrusted-input sink —
 is safe by default (no raw HTML, no sanitizer bypass), dependencies are clean,
 and external links are hardened. The two findings are defense-in-depth items,
-both addressed by adding a Content-Security-Policy.
+both remediated in this change by adding a Content-Security-Policy (see each finding's patch).
 
 | ID | Finding | Severity |
 |---|---|---|
@@ -42,7 +42,7 @@ introduced, and nothing constrains what the rendered page may load or connect to
 
 **Severity:** Low
 
-**Status:** Open
+**Status:** Fixed (CSP added in this change)
 
 **Steps to reproduce:**
 ```shell
@@ -89,7 +89,7 @@ tracking-pixel effect).
 
 **Severity:** Low
 
-**Status:** Open
+**Status:** Fixed (CSP img-src restricted in this change)
 
 **Steps to reproduce:**
 ```shell
